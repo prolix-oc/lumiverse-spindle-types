@@ -965,6 +965,8 @@ export interface ImageGenResultDTO {
 }
 /** Input for {@link SpindleAPI.imageGen.generateStream}. */
 export interface ImageGenStreamRequestDTO extends ImageGenRequestDTO {
+    /** Request Swarm timing events; requires `image-gen-stream-trace-v1`. Off by default. */
+    includeTrace?: boolean;
     /** Abort the upstream generation and close its WebSocket stream. */
     signal?: AbortSignal;
 }
@@ -994,8 +996,24 @@ export interface ImageGenStreamDoneDTO {
     /** Final image and its persisted asset identifiers. */
     result: ImageGenResultDTO;
 }
-/** Events yielded by {@link SpindleAPI.imageGen.generateStream}. */
-export type ImageGenStreamEventDTO = ImageGenStreamStatusDTO | ImageGenStreamPreviewDTO | ImageGenStreamDoneDTO;
+/** Opt-in Swarm timing milestone; never contains provider request payloads. */
+export interface ImageGenStreamTraceDTO {
+    type: "trace";
+    traceId: string;
+    action: string;
+    atMs: number;
+    hostElapsedMs?: number;
+    providerElapsedMs?: number;
+    details?: Record<string, string | number | boolean>;
+}
+/**
+ * Events yielded by {@link SpindleAPI.imageGen.generateStream}.
+ *
+ * Upgrade note: the trace variant widens this union even when includeTrace is
+ * omitted. Exhaustive consumers must handle "trace"; check type === "done"
+ * before accessing result. Hosts only emit traces when includeTrace is true.
+ */
+export type ImageGenStreamEventDTO = ImageGenStreamStatusDTO | ImageGenStreamPreviewDTO | ImageGenStreamTraceDTO | ImageGenStreamDoneDTO;
 export type ImageSpecificityDTO = "full" | "sm" | "lg";
 export type ImageVideoCodecDTO = "h264" | "hevc";
 export interface ImageListOptionsDTO {

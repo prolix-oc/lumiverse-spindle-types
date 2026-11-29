@@ -20,7 +20,7 @@ async function consumePreviews(): Promise<void> {
     } else if (event.type === "status") {
       const step: number | undefined = event.step;
       void step;
-    } else {
+    } else if (event.type === "done") {
       const finalImage: string = event.result.imageDataUrl;
       void finalImage;
     }
