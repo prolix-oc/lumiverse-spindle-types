@@ -489,10 +489,31 @@ export interface SpindleMessageTagIntercept {
     isUser?: boolean;
     isStreaming?: boolean;
 }
+/** Ephemeral display anchor replacing a complete, removed assistant tag. */
+export interface SpindleMessageTagDisplaySlot {
+    /** Stable key: 1–180 ASCII letters, digits, colons, underscores or hyphens. */
+    key: string;
+    /** Finite width/height ratio between 0.1 and 10. */
+    aspectRatio: number;
+}
+/** Render-time payload; display identity does not change handler delivery. */
+export interface SpindleMessageTagDisplaySlotPayload extends SpindleMessageTagIntercept {
+    displaySwipeIndex?: number;
+}
 export interface SpindleMessageTagInterceptorOptions {
     tagName: string;
     attrs?: Record<string, string>;
     removeFromMessage?: boolean;
+    /**
+     * Feature-detect `ctx.host.capabilities["message-tag-display-slot-v1"] >= 1`.
+     * Pure synchronous callback; may run repeatedly while rendering. Return null
+     * or undefined to leave the tag stripped without an anchor. Invalid values
+     * and exceptions also omit the anchor. Requires assistant/chat/message/swipe
+     * identity and a complete removed tag; does not run for incomplete tags.
+     * Mount ephemeral UI in the anchor's open shadow root and clean it up on
+     * unmount. Discover anchors separately: handler delivery is deduplicated.
+     */
+    displaySlot?: (payload: SpindleMessageTagDisplaySlotPayload) => SpindleMessageTagDisplaySlot | null | undefined;
 }
 export interface SpindleMessageWidgetOptions {
     /** Message ID that should host the widget. */
