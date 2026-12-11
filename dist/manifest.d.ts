@@ -25,6 +25,8 @@ export interface SpindleManifest {
     requested_capabilities?: SpindleCapability[];
     /** Backend entry point (default: "dist/backend.js") */
     entry_backend?: string;
+    /** Runner ID to built JavaScript path under dist/. Requires `native_execution`. */
+    native_runners?: Record<string, string>;
     /** Frontend entry point (default: "dist/frontend.js") */
     entry_frontend?: string;
     /**

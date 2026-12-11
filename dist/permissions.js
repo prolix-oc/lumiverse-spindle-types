@@ -1,6 +1,7 @@
 export const ALL_PERMISSIONS = [
     "screen_capture",
     "screen_recording",
+    "native_execution",
     "system_audio",
     "generation",
     "interceptor",

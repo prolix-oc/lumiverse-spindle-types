@@ -39,6 +39,7 @@
  * - "providers.sidecar.register"   — register a sidecar HTTP endpoint
  * - "mcp_servers"                  — inspect/connect user MCP servers and invoke advertised tools
  * - "mcp_servers.create"           — add MCP server profiles for a user
+ * - "native_execution"            — run native runner code with the server OS account's access
  * - "system_audio"                — frontend ctx.systemAudio: a spectrum and levels of the audio the
  *                            device is playing (never samples), desktop client only. Privileged;
  *                            the host asks the user on every start.
@@ -46,6 +47,7 @@
 export type SpindlePermission =
   | "screen_capture"
   | "screen_recording"
+  | "native_execution"
   | "system_audio"
   | "generation"
   | "interceptor"
@@ -88,6 +90,7 @@ export type SpindlePermission =
 export const ALL_PERMISSIONS: readonly SpindlePermission[] = [
   "screen_capture",
   "screen_recording",
+  "native_execution",
   "system_audio",
   "generation",
   "interceptor",

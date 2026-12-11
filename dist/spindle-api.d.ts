@@ -41,6 +41,38 @@ export interface BackendProcessHandle {
     /** Fetch the latest authoritative snapshot from the host. */
     refresh(): Promise<BackendProcessInfoDTO | null>;
 }
+export type NativeRunnerValue = null | boolean | number | string | NativeRunnerValue[] | {
+    [key: string]: NativeRunnerValue;
+};
+export interface NativeRunnerOptions {
+    /** Runner ID declared in this extension's spindle.json. */
+    runnerId: string;
+    /** Required for operator-scoped extensions. User-scoped installs use their owner's ID. */
+    userId?: string;
+}
+export interface NativeRunnerContext {
+    readonly sessionId: string;
+    readonly userId: string;
+    /** Aborted when Lumiverse requests shutdown. */
+    readonly signal: AbortSignal;
+}
+export interface NativeRunnerHandler {
+    call(payload: NativeRunnerValue): NativeRunnerValue | Promise<NativeRunnerValue>;
+    /** Release browsers and other resources on orderly shutdown. */
+    stop?(): void | Promise<void>;
+}
+export type NativeRunnerEntry = (context: NativeRunnerContext) => NativeRunnerHandler | Promise<NativeRunnerHandler>;
+export interface NativeRunnerHandle {
+    readonly sessionId: string;
+    /** Exchange one JSON message with this runner. Each session allows one in-flight call. */
+    call(payload: NativeRunnerValue): Promise<NativeRunnerValue>;
+    /** Close the session and wait for the managed runner to exit. Idempotent. */
+    stop(): Promise<void>;
+}
+export interface SpindleNativeRunnersAPI {
+    /** Start a runner in a new session. Requires the `native_execution` permission. */
+    start(options: NativeRunnerOptions): Promise<NativeRunnerHandle>;
+}
 /** Controller passed to a backend subprocess entry exported by the extension. */
 export interface SpindleBackendProcessContext {
     /** Host-assigned ID unique within the extension runtime. */
@@ -1646,6 +1678,8 @@ export interface SpindleAPI {
             userId: string;
         }) => void): () => void;
     };
+    /** Native runner sessions. Feature-detect `native-runners-v1` on the host. */
+    nativeRunners: SpindleNativeRunnersAPI;
     /** Logging */
     log: {
         info(msg: string): void;
