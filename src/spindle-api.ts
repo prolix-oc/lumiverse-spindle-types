@@ -1123,6 +1123,7 @@ export interface SpindleAPI {
      * hosts do not implement it; feature-detect before calling.
      */
     getGallery?(characterId: string, userId?: string): Promise<CharacterGalleryItemDTO[]>;
+    addToGallery?(characterId: string, input: { image_id: string; caption?: string }, userId?: string): Promise<CharacterGalleryItemDTO>;
     create(input: CharacterCreateDTO, userId?: string): Promise<CharacterDTO>;
     setAvatar(characterId: string, avatar: CharacterAvatarUploadDTO, userId?: string): Promise<CharacterDTO>;
     update(characterId: string, input: CharacterUpdateDTO, userId?: string): Promise<CharacterDTO>;

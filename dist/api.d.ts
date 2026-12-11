@@ -4199,6 +4199,15 @@ export type WorkerToHost = import("./live-activities.js").LiveActivityWorkerMess
     characterId: string;
     userId?: string;
 } | {
+    type: "characters_add_to_gallery";
+    requestId: string;
+    characterId: string;
+    input: {
+        image_id: string;
+        caption?: string;
+    };
+    userId?: string;
+} | {
     type: "characters_create";
     requestId: string;
     input: CharacterCreateDTO;

@@ -4233,6 +4233,7 @@ export type WorkerToHost =
   | { type: "characters_list"; requestId: string; limit?: number; offset?: number; search?: string; userId?: string; includeSystem?: boolean }
   | { type: "characters_get"; requestId: string; characterId: string; userId?: string }
   | { type: "characters_get_gallery"; requestId: string; characterId: string; userId?: string }
+  | { type: "characters_add_to_gallery"; requestId: string; characterId: string; input: { image_id: string; caption?: string }; userId?: string }
   | { type: "characters_create"; requestId: string; input: CharacterCreateDTO; userId?: string }
   | { type: "characters_set_avatar"; requestId: string; characterId: string; avatar: CharacterAvatarUploadDTO; userId?: string }
   | { type: "characters_update"; requestId: string; characterId: string; input: CharacterUpdateDTO; userId?: string }

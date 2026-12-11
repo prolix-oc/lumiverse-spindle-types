@@ -4,6 +4,8 @@ declare const spindle: SpindleAPI;
 
 const gallery: Promise<CharacterGalleryItemDTO[]> | undefined = spindle.characters.getGallery?.("character-id");
 const scopedGallery = spindle.characters.getGallery?.("character-id", "user-id");
+const linked: Promise<CharacterGalleryItemDTO> | undefined = spindle.characters.addToGallery?.("character-id", { image_id: "image-id" });
+const scopedLink = spindle.characters.addToGallery?.("character-id", { image_id: "image-id", caption: "Dawn" }, "user-id");
 const models: Promise<ConnectionModelDTO[]> | undefined = spindle.connections.getModels?.("connection-id");
 const scopedModels = spindle.connections.getModels?.("connection-id", "user-id");
 
@@ -14,6 +16,7 @@ const item: CharacterGalleryItemDTO = {
 const model: ConnectionModelDTO = { id: "model-id", label: "Model" };
 const wire: WorkerToHost[] = [
   { type: "characters_get_gallery", requestId: "request-id", characterId: "character-id", userId: "user-id" },
+  { type: "characters_add_to_gallery", requestId: "request-id", characterId: "character-id", input: { image_id: "image-id", caption: "Dawn" }, userId: "user-id" },
   { type: "connections_models", requestId: "request-id", connectionId: "connection-id", userId: "user-id" },
 ];
 
@@ -26,4 +29,4 @@ spindle.characters.getGallery?.();
 // @ts-expect-error Models are id/label pairs, not bare strings.
 const names: Promise<string[]> | undefined = spindle.connections.getModels?.("connection-id");
 
-void [gallery, scopedGallery, models, scopedModels, item, model, wire, names];
+void [gallery, scopedGallery, linked, scopedLink, models, scopedModels, item, model, wire, names];
