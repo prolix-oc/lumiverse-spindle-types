@@ -4331,10 +4331,10 @@ export type WorkerToHost =
   | { type: "memories_config_put"; requestId: string; patch: Partial<MemoryCortexConfigDTO>; userId?: string }
   | { type: "memories_query_cortex"; requestId: string; query: CortexQueryDTO }
   | { type: "memories_query_linked"; requestId: string; chatId: string; queryText?: string; userId?: string }
-  | { type: "memories_get_cached"; requestId: string; chatId: string }
-  | { type: "memories_get_cached_linked"; requestId: string; chatId: string }
-  | { type: "memories_invalidate_cache"; requestId: string; chatId: string }
-  | { type: "memories_invalidate_linked_cache"; requestId: string; chatId: string }
+  | { type: "memories_get_cached"; requestId: string; chatId: string; userId?: string }
+  | { type: "memories_get_cached_linked"; requestId: string; chatId: string; userId?: string }
+  | { type: "memories_invalidate_cache"; requestId: string; chatId: string; userId?: string }
+  | { type: "memories_invalidate_linked_cache"; requestId: string; chatId: string; userId?: string }
   | { type: "memories_entities_list"; requestId: string; chatId: string; activeOnly?: boolean; limit?: number; userId?: string }
   | { type: "memories_entities_get"; requestId: string; entityId: string; userId?: string }
   | { type: "memories_entities_find_by_name"; requestId: string; chatId: string; name: string; userId?: string }

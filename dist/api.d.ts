@@ -4647,18 +4647,22 @@ export type WorkerToHost = import("./live-activities.js").LiveActivityWorkerMess
     type: "memories_get_cached";
     requestId: string;
     chatId: string;
+    userId?: string;
 } | {
     type: "memories_get_cached_linked";
     requestId: string;
     chatId: string;
+    userId?: string;
 } | {
     type: "memories_invalidate_cache";
     requestId: string;
     chatId: string;
+    userId?: string;
 } | {
     type: "memories_invalidate_linked_cache";
     requestId: string;
     chatId: string;
+    userId?: string;
 } | {
     type: "memories_entities_list";
     requestId: string;

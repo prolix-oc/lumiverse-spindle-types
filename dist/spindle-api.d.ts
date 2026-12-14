@@ -1192,12 +1192,13 @@ export interface SpindleAPI {
             query(query: CortexQueryDTO): Promise<CortexResultDTO>;
             /**
              * Read the most recent cortex result from the warm cache without
-             * triggering a re-query. Returns `null` if no cached result exists
+             * triggering a re-query. Operator-scoped extensions must pass the chat owner's `userId`.
+             * Returns `null` if no cached result exists
              * or it expired. Synchronous from the caller's perspective (no
              * vector search runs); useful when an extension just needs the same
              * memories the active generation saw.
              */
-            getCached(chatId: string): Promise<CortexResultDTO | null>;
+            getCached(chatId: string, userId?: string): Promise<CortexResultDTO | null>;
             /**
              * Resolve linked-cortex data for a chat — every attached vault plus
              * every bidirectional interlink target. When `queryText` is supplied,
@@ -1209,11 +1210,11 @@ export interface SpindleAPI {
                 userId?: string;
             }): Promise<LinkedCortexResultDTO>;
             /** Read the cached linked-cortex result for a chat. Mirrors {@link getCached}. */
-            getCachedLinked(chatId: string): Promise<LinkedCortexResultDTO | null>;
-            /** Invalidate the cortex retrieval cache for a chat. */
-            invalidateCache(chatId: string): Promise<void>;
-            /** Invalidate the linked-cortex retrieval cache for a chat. */
-            invalidateLinkedCache(chatId: string): Promise<void>;
+            getCachedLinked(chatId: string, userId?: string): Promise<LinkedCortexResultDTO | null>;
+            /** Invalidate the cortex retrieval cache for a chat. Operator-scoped extensions must pass its owner's `userId`. */
+            invalidateCache(chatId: string, userId?: string): Promise<void>;
+            /** Invalidate the linked-cortex retrieval cache for a chat. Operator-scoped extensions must pass its owner's `userId`. */
+            invalidateLinkedCache(chatId: string, userId?: string): Promise<void>;
         };
         entities: {
             /**
