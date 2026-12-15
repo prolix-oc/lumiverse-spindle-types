@@ -34,6 +34,14 @@ export interface SpindleManifest {
    * floating-widget windows. The module must export setupWidget().
    */
   entry_frontend_widget?: string;
+  /**
+   * Optional directory (relative to the extension repository root) served
+   * through the authenticated frontend-assets endpoint and `ctx.assets`.
+   * Defaults to the directory containing `entry_frontend` (e.g. `dist/`).
+   * Must stay inside the repository; hidden/`.`/`..` path segments are not
+   * served.
+   */
+  frontend_assets_dir?: string;
   /** Minimum Lumiverse version required */
   minimum_lumiverse_version?: string;
   /** Files/directories to seed into extension storage on install/import/update */

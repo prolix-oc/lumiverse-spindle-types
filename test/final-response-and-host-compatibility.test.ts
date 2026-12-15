@@ -95,6 +95,13 @@ test("system audio capability stays frontend-specific and immutable", async () =
   expect(SPINDLE_HOST_CAPABILITIES).not.toHaveProperty("system-audio-v1");
 });
 
+test("frontend assets capability stays frontend-specific and immutable", async () => {
+  const { SPINDLE_FRONTEND_ASSETS_HOST_CAPABILITIES } = await import("../src/index");
+  expect(SPINDLE_FRONTEND_ASSETS_HOST_CAPABILITIES).toEqual({ "frontend-assets-v1": 1 });
+  expect(Object.isFrozen(SPINDLE_FRONTEND_ASSETS_HOST_CAPABILITIES)).toBe(true);
+  expect(SPINDLE_HOST_CAPABILITIES).not.toHaveProperty("frontend-assets-v1");
+});
+
 test("connection kind listing capability stays frontend-specific and immutable", async () => {
   const { SPINDLE_CONNECTION_KINDS_HOST_CAPABILITIES } = await import("../src/index");
   expect(SPINDLE_CONNECTION_KINDS_HOST_CAPABILITIES["connection-kinds-v1"]).toBe(1);

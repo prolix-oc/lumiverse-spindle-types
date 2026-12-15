@@ -3,6 +3,8 @@ export type { DecisionImageAsset, DecisionBox, DecisionJsonValue, DecisionDescri
 export type { EmbeddingConnectionDTO, EmbeddingsEmbedInput, EmbeddingsEmbedResult, SpindleEmbeddingsAPI, EmbeddingsWorkerMessage } from "./embeddings.js";
 export type { SpindleUUIDAPI, SpindleFrontendUUIDAPI, UUIDWorkerMessage } from "./uuid.js";
 export { SPINDLE_FRONTEND_UUID_HOST_CAPABILITIES } from "./uuid.js";
+export type { SpindleFrontendAssetsAPI } from "./frontend-assets.js";
+export { SPINDLE_FRONTEND_ASSETS_HOST_CAPABILITIES } from "./frontend-assets.js";
 
 export type {
   SpindleManifest,
@@ -471,6 +473,7 @@ export type {
     SpindleFrontendProcessRegistry,
     SpindleDisplayResolver,
     SpindleDisplayResolverRegistry,
+    SpindleSandboxCorsResponse,
     SpindleDisplayContext,
     SpindleDisplayBodyArgs,
     SpindleDisplayTemplatesArgs,

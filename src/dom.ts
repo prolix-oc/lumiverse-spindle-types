@@ -4,6 +4,7 @@ import type { SpindleTTSAPI } from "./text-to-speech.js";
 import type { SpindleSystemAudioAPI } from "./system-audio.js";
 import type { SpindleClientAPI } from "./client.js";
 import type { SpindleComposerAPI } from "./composer.js";
+import type { SpindleFrontendAssetsAPI } from "./frontend-assets.js";
 import type { SpindleFileDownloadAPI } from "./file-transfers.js";
 import type {
   ChatDTO,
@@ -603,19 +604,29 @@ export interface SpindleSandboxAudioHandle extends SpindleSandboxMediaResource {
   destroy(): void;
 }
 
+/** A media response from the sandboxed iframe's CORS proxy. */
+export interface SpindleSandboxCorsResponse {
+  status: number;
+  statusText: string;
+  headers: Record<string, string>;
+  body: Uint8Array;
+  /** Legacy transport marker. The body has already been decoded. */
+  encoding?: "base64";
+}
+
 /** API exposed inside the sandboxed iframe as `window.spindleSandbox`. */
 export interface SpindleSandboxAPI {
   postMessage(payload: unknown): void;
   onMessage(handler: (payload: unknown) => void): () => void;
   requestResize(height?: number): void;
   /** Fetch a URL through the extension's CORS proxy. Requires the `cors_proxy` permission. */
-  corsProxy(url: string, options?: RequestInitDTO): Promise<unknown>;
+  corsProxy?(url: string, options?: RequestInitDTO): Promise<SpindleSandboxCorsResponse>;
   /** Fetch remote audio through the permission-gated proxy and expose it as a blob URL. */
-  fetchAudio(url: string, options?: RequestInitDTO): Promise<SpindleSandboxMediaResource>;
+  fetchAudio?(url: string, options?: RequestInitDTO): Promise<SpindleSandboxMediaResource>;
   /** Fetch remote audio through the proxy and create a sandbox-local audio element. */
-  createAudio(url: string, options?: SpindleSandboxAudioOptions): Promise<SpindleSandboxAudioHandle>;
+  createAudio?(url: string, options?: SpindleSandboxAudioOptions): Promise<SpindleSandboxAudioHandle>;
   /** Fetch a remote web font through the permission-gated proxy and expose it as a blob URL usable in `@font-face src: url(...)`. */
-  fetchFont(url: string, options?: RequestInitDTO): Promise<SpindleSandboxMediaResource>;
+  fetchFont?(url: string, options?: RequestInitDTO): Promise<SpindleSandboxMediaResource>;
 }
 
 export interface SpindleUploadFile {
@@ -998,9 +1009,9 @@ export interface SpindleDisplayScriptsArgs {
 /**
  * A frontend display resolver lets an extension take over display-time content
  * resolution in the browser instead of round-tripping to the host backend. The
- * host consults the registered resolver while rendering messages and falls back
- * to its own backend resolution whenever the resolver is absent, reports it is
- * not ready for the chat, throws, or returns `null`.
+ * host selects the resolver belonging to the chat's owner. Owned chats show raw
+ * content while their resolver is absent, reports it is unready, throws, or
+ * returns `null`. Chats without an owner use the host's display resolution.
  */
 export interface SpindleDisplayResolver {
   /** Skip automatic formatting repairs in owned chat message bodies. Defaults to false; HTML sanitization still applies. */
@@ -1363,6 +1374,8 @@ export interface SpindleFrontendContext {
   readonly uuid?: import("./uuid.js").SpindleFrontendUUIDAPI;
   /** Current frontend client identity and native bridge discovery. Feature-detect client-info-v1. */
   readonly client?: SpindleClientAPI;
+  /** Host-served frontend asset URLs and module loading. Feature-detect frontend-assets-v1; unavailable on older hosts. */
+  readonly assets?: SpindleFrontendAssetsAPI;
   /** Native downloads of completed backend files. Available with file-transfers-v1. */
   readonly files: SpindleFileDownloadAPI;
   /** The chat composer draft and its send path. Feature-detect composer-v1; unavailable on older hosts. */

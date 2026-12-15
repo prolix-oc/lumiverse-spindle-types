@@ -623,7 +623,7 @@ export interface RequestInitDTO {
    *  with `encoding: "base64"`. Used by the sandboxed-widget transparent proxy. */
   responseType?: "text" | "arraybuffer";
   /** Restricts transparent binary proxy responses to a browser-renderable media class. */
-  mediaType?: "image" | "audio";
+  mediaType?: "image" | "audio" | "font";
 }
 
 /**
